@@ -22,33 +22,48 @@ async function checkStatus() {
 async function loadServices() {
   const summary = document.getElementById("service-summary");
   const list = document.getElementById("services-list");
+
   summary.textContent = "Memuat layanan…";
   list.innerHTML = "";
+
   try {
     const r = await fetch("/api/services");
     const d = await r.json();
+
     if (!d.ok) {
       summary.textContent = d.error || "Data layanan belum tersedia.";
       return;
     }
+
     summary.textContent = `${d.count} layanan diterima dari API.`;
-    if (!d.services.length) {
-      list.innerHTML = '<div class="empty-state">Belum ada layanan pada respons API.</div>';
+
+    if (!d.services || !d.services.length) {
+      list.textContent = "Belum ada layanan.";
       return;
     }
+
     for (const s of d.services) {
       const card = document.createElement("div");
       card.className = "service-item";
+
       const name = document.createElement("b");
-      name.textContent = s.name;
+      name.textContent = s.name || "Layanan";
+
       const meta = document.createElement("span");
-      meta.textContent = [s.platform, s.action, s.service_id ? "ID " + s.service_id : ""].filter(Boolean).join(" · ");
-      card.append(name, meta);
+      meta.textContent = [
+        s.platform,
+        s.action,
+        s.service_id ? "ID " + s.service_id : ""
+      ].filter(Boolean).join(" · ");
+
+      const price = document.createElement("span");
+      price.textContent = "Harga: " +
+        (s.price ?? s.rate ?? s.cost ?? "Belum tersedia");
+
+      card.append(name, meta, price);
       list.appendChild(card);
     }
   } catch (e) {
     summary.textContent = "Gagal membaca data layanan.";
   }
 }
-
-checkStatus();
