@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b12">
+  <title>PR SOCIAL COMPANION</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">PR</span><span>PR SOCIAL <b>COMPANION</b></span></div>
+    <span class="live"><i></i> DASHBOARD</span>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">CONTROL CENTER</p>
+        <h1>Social Companion<span>.</span></h1>
+        <p class="sub">Pantau koneksi dan layanan PR.SOCIAL dari satu tempat.</p>
+      </div>
+      <div class="hero-mark">PR<span>.</span></div>
+    </section>
+
+    <section class="grid">
+      <article class="panel status-panel">
+        <div class="panel-head"><h2>Status API</h2><span class="pill neutral" id="api-pill">Memeriksa</span></div>
+        <div class="big-status" id="api-status">—</div>
+        <p class="muted" id="api-message">Menghubungi endpoint health…</p>
+        <button class="btn secondary" onclick="checkStatus()">Periksa ulang</button>
+      </article>
+      <article class="panel">
+        <div class="panel-head"><h2>Konfigurasi</h2><span class="pill {{ 'green' if token_configured else 'amber' }}">{{ 'Token terpasang' if token_configured else 'Token belum dipasang' }}</span></div>
+        <p class="muted">API key disimpan di server sebagai environment variable. Token tidak ditampilkan di halaman ini.</p>
+        <div class="secure-note">🔒 Jangan kirim token melalui chat atau masukkan ke kode frontend.</div>
+      </article>
+    </section>
+
+    <section class="panel services-panel">
+      <div class="panel-head">
+        <div><p class="eyebrow">LIVE DATA</p><h2>Layanan tersedia</h2></div>
+        <button class="btn primary" onclick="loadServices()">Muat layanan</button>
+      </div>
+      <div id="service-summary" class="muted">Tekan “Muat layanan” untuk membaca data resmi.</div>
+      <div id="services-list" class="service-list"></div>
+    </section>
+
+    <section class="grid lower">
+      <article class="panel">
+        <p class="eyebrow">ANALYTICS</p><h2>Grafik pendapatan</h2>
+        <div class="empty-chart"><div class="chart-lines"></div><span>Menunggu endpoint data pendapatan yang didukung.</span></div>
+      </article>
+      <article class="panel">
+        <p class="eyebrow">ACTIVITY</p><h2>Aktivitas & riwayat</h2>
+        <div class="empty-state"><span class="empty-icon">◷</span><b>Belum ada data aktivitas</b><p class="muted">Riwayat akan ditampilkan setelah endpoint terkait diverifikasi.</p></div>
+      </article>
+    </section>
+    <p class="footnote">PR SOCIAL COMPANION · Read-only starter · Data demo tidak dicampur dengan data API.</p>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
