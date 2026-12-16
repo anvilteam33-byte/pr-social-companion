@@ -79,49 +79,6 @@ async function loadServices() {
   }
 }
 
-
-// ACCOUNT MONITORING
-async function loadAccounts() {
-  const summary = document.getElementById("account-summary");
-
-  summary.textContent = "Mengambil data akun…";
-
-  try {
-    const r = await fetch("/api/accounts");
-    if (!r.ok) throw new Error("HTTP " + r.status);
-
-    const d = await r.json();
-
-    if (!d.ok || !d.counts) {
-      throw new Error("Format data akun tidak sesuai.");
-    }
-
-    const counts = d.counts;
-
-    document.getElementById("account-active").textContent =
-      counts.active ?? 0;
-
-    document.getElementById("account-pending").textContent =
-      counts.pending ?? 0;
-
-    document.getElementById("account-failed").textContent =
-      counts.failed ?? 0;
-
-    summary.textContent =
-      `${d.total ?? 0} akun terdaftar · ` +
-      `${counts.unlinked ?? 0} belum terhubung · ` +
-      `${counts.skipped ?? 0} dilewati`;
-
-  } catch (e) {
-    summary.textContent = "Gagal mengambil data akun: " + e.message;
-
-    document.getElementById("account-active").textContent = "—";
-    document.getElementById("account-pending").textContent = "—";
-    document.getElementById("account-failed").textContent = "—";
-  }
-}
-
-
 // Jalankan saat dashboard dibuka
 document.addEventListener("DOMContentLoaded", () => {
   checkStatus();
