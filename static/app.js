@@ -128,3 +128,39 @@ document.addEventListener("DOMContentLoaded", () => {
   loadServices();
   loadAccounts();
 });
+
+async function loadAccounts() {
+  const summary = document.getElementById("account-summary");
+
+  summary.textContent = "Memeriksa akun Instagram...";
+
+  try {
+    const response = await fetch("/api/accounts");
+    const data = await response.json();
+
+    if (!response.ok || data.ok === false) {
+      throw new Error(data.error || "Gagal membaca akun.");
+    }
+
+    const counts = data.counts || data;
+
+    document.getElementById("account-total").textContent =
+      counts.total ?? 0;
+
+    document.getElementById("account-active").textContent =
+      counts.active ?? 0;
+
+    document.getElementById("account-failed").textContent =
+      counts.failed ?? 0;
+
+    document.getElementById("account-unlinked").textContent =
+      counts.unlinked ?? 0;
+
+    summary.textContent =
+      "Monitoring berhasil diperbarui.";
+
+  } catch (error) {
+    summary.textContent =
+      "Gagal memuat akun: " + error.message;
+  }
+}
