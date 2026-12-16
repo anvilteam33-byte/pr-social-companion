@@ -140,6 +140,51 @@ def services():
         "count": len(clean)
     })
 
+@app.get("/api/accounts")
+def account_status():
+    data, error = api_get("accounts")
+
+    if error:
+        return jsonify({
+            "ok": False,
+            "error": error
+        }), 200
+
+    if not isinstance(data, dict):
+        return jsonify({
+            "ok": False,
+            "error": "Format respons akun tidak dikenali."
+        }), 200
+
+    accounts = data.get("accounts", [])
+
+    counts = {
+        "active": 0,
+        "pending": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "unlinked": 0
+    }
+
+    for account in accounts:
+        if not isinstance(account, dict):
+            continue
+
+        status = account.get("status")
+        check = account.get("check_status")
+
+        if status in counts:
+            counts[status] += 1
+
+        if check in counts:
+            counts[check] += 1
+
+    return jsonify({
+        "ok": True,
+        "total": data.get("total", len(accounts)),
+        "counts": counts
+    })
 
 @app.get("/healthz")
 def healthz():
