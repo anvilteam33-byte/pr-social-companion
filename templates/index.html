@@ -7,6 +7,7 @@
   <title>PR SOCIAL COMPANION</title>
   <link rel="stylesheet" href="/static/style.css">
 </head>
+
 <body>
 
 <header class="topbar">
@@ -23,37 +24,49 @@
     <div>
       <p class="eyebrow">CONTROL CENTER</p>
       <h1>Social Companion<span>.</span></h1>
-      <p class="sub">Pantau koneksi dan layanan PR.SOCIAL dari satu tempat.</p>
+      <p class="sub">
+        Pantau koneksi dan layanan PR.SOCIAL dari satu tempat.
+      </p>
     </div>
     <div class="hero-mark">PR<span>.</span></div>
   </section>
 
-  <!-- STATUS DAN KONFIGURASI -->
+  <!-- STATUS API -->
   <section class="grid">
 
     <article class="panel status-panel">
       <div class="panel-head">
         <h2>Status API</h2>
-        <span class="pill neutral" id="api-pill">Memeriksa</span>
+        <span class="pill neutral" id="api-pill">
+          Memeriksa
+        </span>
       </div>
+
       <div class="big-status" id="api-status">—</div>
-      <p class="muted" id="api-message">Menghubungi server...</p>
-      <button class="btn secondary" onclick="checkStatus()">Periksa ulang</button>
+
+      <p class="muted" id="api-message">
+        Menghubungi endpoint health...
+      </p>
+
+      <button class="btn secondary" onclick="checkStatus()">
+        Periksa ulang
+      </button>
     </article>
 
     <article class="panel">
       <div class="panel-head">
         <h2>Konfigurasi</h2>
-        {% if token_configured %}
-        <span class="pill green">Token terpasang</span>
-        {% else %}
-        <span class="pill amber">Token belum dipasang</span>
-        {% endif %}
+
+        <span class="pill {{ 'green' if token_configured else 'amber' }}">
+          {{ 'Token terpasang' if token_configured else 'Token belum dipasang' }}
+        </span>
       </div>
+
       <p class="muted">
         API key disimpan di server sebagai environment variable.
         Token tidak ditampilkan di halaman ini.
       </p>
+
       <div class="secure-note">
         🔒 Jangan kirim token melalui chat atau masukkan ke frontend.
       </div>
@@ -63,16 +76,24 @@
 
   <!-- SERVICES -->
   <section class="panel services-panel">
+
     <div class="panel-head">
       <div>
         <p class="eyebrow">LIVE DATA</p>
         <h2>Layanan tersedia</h2>
       </div>
-      <button class="btn primary" onclick="loadServices()">Muat layanan</button>
+
+      <button class="btn primary" onclick="loadServices()">
+        Muat layanan
+      </button>
     </div>
 
-    <div id="service-summary" class="muted">Memuat layanan...</div>
+    <div id="service-summary" class="muted">
+      Memuat layanan...
+    </div>
+
     <div id="services-list" class="service-list"></div>
+
   </section>
 
   <!-- INSTAGRAM ACCOUNT MONITORING -->
@@ -83,14 +104,15 @@
         <p class="eyebrow">INSTAGRAM MONITORING</p>
         <h2>Monitoring Akun</h2>
       </div>
+
       <button class="btn primary" onclick="loadAccounts()">
         Refresh akun
       </button>
     </div>
 
-    <p class="muted" id="account-summary">
-      Mengambil data akun...
-    </p>
+    <div id="account-summary" class="muted">
+      Memuat data akun...
+    </div>
 
     <div class="account-grid">
 
@@ -121,32 +143,35 @@
 
     </div>
 
-    <div id="accounts-list" class="service-list"></div>
-
     <div class="secure-note">
-      Data monitoring berdasarkan respons resmi endpoint akun PR.SOCIAL.
+      Data ditampilkan berdasarkan respons resmi endpoint akun PR.SOCIAL.
     </div>
 
   </section>
 
-  <!-- ANALYTICS AND ACTIVITY -->
+  <!-- ANALYTICS & ACTIVITY -->
   <section class="grid lower">
 
     <article class="panel">
       <p class="eyebrow">ANALYTICS</p>
       <h2>Grafik pendapatan</h2>
+
       <div class="empty-chart">
         <div class="chart-lines"></div>
-        <span>Menunggu endpoint data pendapatan yang didukung.</span>
+        <span>
+          Menunggu endpoint data pendapatan yang didukung.
+        </span>
       </div>
     </article>
 
     <article class="panel">
       <p class="eyebrow">ACTIVITY</p>
       <h2>Aktivitas & riwayat</h2>
+
       <div class="empty-state">
         <span class="empty-icon">◷</span>
         <b>Belum ada data aktivitas</b>
+
         <p class="muted">
           Riwayat akan ditampilkan setelah endpoint terkait diverifikasi.
         </p>
