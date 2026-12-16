@@ -2,15 +2,22 @@ async function checkStatus() {
   const pill = document.getElementById("api-pill");
   const status = document.getElementById("api-status");
   const message = document.getElementById("api-message");
+
   pill.textContent = "Memeriksa";
   pill.className = "pill neutral";
+
   try {
     const r = await fetch("/api/status");
+    if (!r.ok) throw new Error("HTTP " + r.status);
+
     const d = await r.json();
+
     status.textContent = d.connected ? "Merespons" : "Belum terhubung";
     message.textContent = d.message || "";
+
     pill.textContent = d.connected ? "ONLINE" : "PERIKSA";
     pill.className = "pill " + (d.connected ? "green" : "amber");
+
   } catch (e) {
     status.textContent = "Tidak tersedia";
     message.textContent = "Tidak dapat menghubungi server dashboard.";
@@ -18,6 +25,7 @@ async function checkStatus() {
     pill.className = "pill amber";
   }
 }
+
 
 async function loadServices() {
   const summary = document.getElementById("service-summary");
@@ -28,6 +36,8 @@ async function loadServices() {
 
   try {
     const r = await fetch("/api/services");
+    if (!r.ok) throw new Error("HTTP " + r.status);
+
     const d = await r.json();
 
     if (!d.ok) {
@@ -58,16 +68,63 @@ async function loadServices() {
 
       const price = document.createElement("span");
       price.textContent = "Harga: " +
-        (s.price ?? s.rate ?? s.cost ?? "Belum tersedia");
+        (s.price ?? "Belum tersedia");
 
       card.append(name, meta, price);
       list.appendChild(card);
     }
+
   } catch (e) {
     summary.textContent = "Gagal membaca data layanan.";
   }
 }
+
+
+// ACCOUNT MONITORING
+async function loadAccounts() {
+  const summary = document.getElementById("account-summary");
+
+  summary.textContent = "Mengambil data akun…";
+
+  try {
+    const r = await fetch("/api/accounts");
+    if (!r.ok) throw new Error("HTTP " + r.status);
+
+    const d = await r.json();
+
+    if (!d.ok || !d.counts) {
+      throw new Error("Format data akun tidak sesuai.");
+    }
+
+    const counts = d.counts;
+
+    document.getElementById("account-active").textContent =
+      counts.active ?? 0;
+
+    document.getElementById("account-pending").textContent =
+      counts.pending ?? 0;
+
+    document.getElementById("account-failed").textContent =
+      counts.failed ?? 0;
+
+    summary.textContent =
+      `${d.total ?? 0} akun terdaftar · ` +
+      `${counts.unlinked ?? 0} belum terhubung · ` +
+      `${counts.skipped ?? 0} dilewati`;
+
+  } catch (e) {
+    summary.textContent = "Gagal mengambil data akun: " + e.message;
+
+    document.getElementById("account-active").textContent = "—";
+    document.getElementById("account-pending").textContent = "—";
+    document.getElementById("account-failed").textContent = "—";
+  }
+}
+
+
+// Jalankan saat dashboard dibuka
 document.addEventListener("DOMContentLoaded", () => {
   checkStatus();
   loadServices();
+  loadAccounts();
 });
