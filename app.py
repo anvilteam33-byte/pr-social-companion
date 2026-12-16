@@ -40,7 +40,10 @@ def api_get(path, needs_token=True):
 
 
 def get_price(item):
+    # Public API v1 menggunakan reward,
+    # yaitu imbalan USD per aktivitas.
     price_keys = [
+        "reward",
         "price",
         "rate",
         "cost",
@@ -59,7 +62,6 @@ def get_price(item):
         if value is not None and value != "":
             return value, key
 
-    # Periksa kemungkinan harga berada di dalam objek pricing.
     pricing = item.get("pricing")
 
     if isinstance(pricing, dict):
