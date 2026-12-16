@@ -67,3 +67,7 @@ async function loadServices() {
     summary.textContent = "Gagal membaca data layanan.";
   }
 }
+document.addEventListener("DOMContentLoaded", () => {
+  checkStatus();
+  loadServices();
+});
