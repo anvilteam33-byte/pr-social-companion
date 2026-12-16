@@ -9,7 +9,10 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="brand"><span class="logo">PR</span><span>PR SOCIAL <b>COMPANION</b></span></div>
+    <div class="brand">
+      <span class="logo">PR</span>
+      <span>PR SOCIAL <b>COMPANION</b></span>
+    </div>
     <span class="live"><i></i> DASHBOARD</span>
   </header>
 
@@ -25,39 +28,109 @@
 
     <section class="grid">
       <article class="panel status-panel">
-        <div class="panel-head"><h2>Status API</h2><span class="pill neutral" id="api-pill">Memeriksa</span></div>
+        <div class="panel-head">
+          <h2>Status API</h2>
+          <span class="pill neutral" id="api-pill">Memeriksa</span>
+        </div>
         <div class="big-status" id="api-status">—</div>
         <p class="muted" id="api-message">Menghubungi endpoint health…</p>
         <button class="btn secondary" onclick="checkStatus()">Periksa ulang</button>
       </article>
+
       <article class="panel">
-        <div class="panel-head"><h2>Konfigurasi</h2><span class="pill {{ 'green' if token_configured else 'amber' }}">{{ 'Token terpasang' if token_configured else 'Token belum dipasang' }}</span></div>
-        <p class="muted">API key disimpan di server sebagai environment variable. Token tidak ditampilkan di halaman ini.</p>
-        <div class="secure-note">🔒 Jangan kirim token melalui chat atau masukkan ke kode frontend.</div>
+        <div class="panel-head">
+          <h2>Konfigurasi</h2>
+          <span class="pill {{ 'green' if token_configured else 'amber' }}">
+            {{ 'Token terpasang' if token_configured else 'Token belum dipasang' }}
+          </span>
+        </div>
+        <p class="muted">
+          API key disimpan di server sebagai environment variable.
+          Token tidak ditampilkan di halaman ini.
+        </p>
+        <div class="secure-note">
+          🔒 Jangan kirim token melalui chat atau masukkan ke kode frontend.
+        </div>
       </article>
     </section>
 
     <section class="panel services-panel">
       <div class="panel-head">
-        <div><p class="eyebrow">LIVE DATA</p><h2>Layanan tersedia</h2></div>
+        <div>
+          <p class="eyebrow">LIVE DATA</p>
+          <h2>Layanan tersedia</h2>
+        </div>
         <button class="btn primary" onclick="loadServices()">Muat layanan</button>
       </div>
-      <div id="service-summary" class="muted">Tekan “Muat layanan” untuk membaca data resmi.</div>
+      <div id="service-summary" class="muted">Memuat layanan…</div>
       <div id="services-list" class="service-list"></div>
+    </section>
+
+    <!-- ACCOUNT MONITORING -->
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">INSTAGRAM MONITORING</p>
+          <h2>Monitoring akun</h2>
+        </div>
+        <button class="btn primary" onclick="loadAccounts()">Refresh akun</button>
+      </div>
+
+      <p class="muted" id="account-summary">Mengambil data akun…</p>
+
+      <div class="grid">
+        <div class="panel">
+          <p class="eyebrow">ACTIVE</p>
+          <div class="big-status" id="account-active">—</div>
+          <p class="muted">Akun aktif</p>
+        </div>
+
+        <div class="panel">
+          <p class="eyebrow">PENDING</p>
+          <div class="big-status" id="account-pending">—</div>
+          <p class="muted">Menunggu</p>
+        </div>
+
+        <div class="panel">
+          <p class="eyebrow">FAILED</p>
+          <div class="big-status" id="account-failed">—</div>
+          <p class="muted">Gagal</p>
+        </div>
+      </div>
+
+      <div class="secure-note">
+        Data ditampilkan berdasarkan respons resmi endpoint akun PR.SOCIAL.
+      </div>
     </section>
 
     <section class="grid lower">
       <article class="panel">
-        <p class="eyebrow">ANALYTICS</p><h2>Grafik pendapatan</h2>
-        <div class="empty-chart"><div class="chart-lines"></div><span>Menunggu endpoint data pendapatan yang didukung.</span></div>
+        <p class="eyebrow">ANALYTICS</p>
+        <h2>Grafik pendapatan</h2>
+        <div class="empty-chart">
+          <div class="chart-lines"></div>
+          <span>Menunggu endpoint data pendapatan yang didukung.</span>
+        </div>
       </article>
+
       <article class="panel">
-        <p class="eyebrow">ACTIVITY</p><h2>Aktivitas & riwayat</h2>
-        <div class="empty-state"><span class="empty-icon">◷</span><b>Belum ada data aktivitas</b><p class="muted">Riwayat akan ditampilkan setelah endpoint terkait diverifikasi.</p></div>
+        <p class="eyebrow">ACTIVITY</p>
+        <h2>Aktivitas & riwayat</h2>
+        <div class="empty-state">
+          <span class="empty-icon">◷</span>
+          <b>Belum ada data aktivitas</b>
+          <p class="muted">
+            Riwayat akan ditampilkan setelah endpoint terkait diverifikasi.
+          </p>
+        </div>
       </article>
     </section>
-    <p class="footnote">PR SOCIAL COMPANION · Read-only starter · Data demo tidak dicampur dengan data API.</p>
+
+    <p class="footnote">
+      PR SOCIAL COMPANION · Live API · Read-only monitoring
+    </p>
   </main>
+
   <script src="/static/app.js"></script>
 </body>
 </html>
