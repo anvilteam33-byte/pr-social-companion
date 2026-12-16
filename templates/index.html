@@ -4,8 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090b12">
+
   <title>PR SOCIAL COMPANION</title>
-  <link rel="stylesheet" href="/static/style.css">
+
+  <link rel="stylesheet" href="/static/style.css?v=20261216-3">
 </head>
 
 <body>
@@ -15,11 +17,13 @@
     <span class="logo">PR</span>
     <span>PR SOCIAL <b>COMPANION</b></span>
   </div>
+
   <span class="live"><i></i> DASHBOARD</span>
 </header>
 
 <main class="wrap">
 
+  <!-- HERO -->
   <section class="hero">
     <div>
       <p class="eyebrow">CONTROL CENTER</p>
@@ -28,6 +32,7 @@
         Pantau koneksi dan layanan PR.SOCIAL dari satu tempat.
       </p>
     </div>
+
     <div class="hero-mark">PR<span>.</span></div>
   </section>
 
@@ -35,8 +40,10 @@
   <section class="grid">
 
     <article class="panel status-panel">
+
       <div class="panel-head">
         <h2>Status API</h2>
+
         <span class="pill neutral" id="api-pill">
           Memeriksa
         </span>
@@ -51,9 +58,12 @@
       <button class="btn secondary" onclick="checkStatus()">
         Periksa ulang
       </button>
+
     </article>
 
+    <!-- KONFIGURASI -->
     <article class="panel">
+
       <div class="panel-head">
         <h2>Konfigurasi</h2>
 
@@ -70,6 +80,7 @@
       <div class="secure-note">
         🔒 Jangan kirim token melalui chat atau masukkan ke frontend.
       </div>
+
     </article>
 
   </section>
@@ -78,6 +89,7 @@
   <section class="panel services-panel">
 
     <div class="panel-head">
+
       <div>
         <p class="eyebrow">LIVE DATA</p>
         <h2>Layanan tersedia</h2>
@@ -86,6 +98,7 @@
       <button class="btn primary" onclick="loadServices()">
         Muat layanan
       </button>
+
     </div>
 
     <div id="service-summary" class="muted">
@@ -96,10 +109,11 @@
 
   </section>
 
-  <!-- INSTAGRAM ACCOUNT MONITORING -->
+  <!-- INSTAGRAM MONITORING -->
   <section class="panel">
 
     <div class="panel-head">
+
       <div>
         <p class="eyebrow">INSTAGRAM MONITORING</p>
         <h2>Monitoring Akun</h2>
@@ -108,12 +122,14 @@
       <button class="btn primary" onclick="loadAccounts()">
         Refresh akun
       </button>
+
     </div>
 
     <div id="account-summary" class="muted">
       Memuat data akun...
     </div>
 
+    <!-- STATISTIK AKUN -->
     <div class="account-grid">
 
       <div class="account-card">
@@ -143,6 +159,17 @@
 
     </div>
 
+    <!-- DETAIL AKUN INSTAGRAM -->
+    <div class="account-details">
+
+      <h3>Detail akun Instagram</h3>
+
+      <div id="accounts-list" class="service-list">
+        Memuat detail akun...
+      </div>
+
+    </div>
+
     <div class="secure-note">
       Data ditampilkan berdasarkan respons resmi endpoint akun PR.SOCIAL.
     </div>
@@ -153,29 +180,37 @@
   <section class="grid lower">
 
     <article class="panel">
+
       <p class="eyebrow">ANALYTICS</p>
       <h2>Grafik pendapatan</h2>
 
       <div class="empty-chart">
         <div class="chart-lines"></div>
+
         <span>
           Menunggu endpoint data pendapatan yang didukung.
         </span>
       </div>
+
     </article>
 
     <article class="panel">
+
       <p class="eyebrow">ACTIVITY</p>
       <h2>Aktivitas & riwayat</h2>
 
       <div class="empty-state">
+
         <span class="empty-icon">◷</span>
+
         <b>Belum ada data aktivitas</b>
 
         <p class="muted">
           Riwayat akan ditampilkan setelah endpoint terkait diverifikasi.
         </p>
+
       </div>
+
     </article>
 
   </section>
@@ -186,7 +221,8 @@
 
 </main>
 
-<script src="/static/app.js?v=20261216-2"></script>
+<!-- JAVASCRIPT -->
+<script src="/static/app.js?v=20261216-3"></script>
 
 </body>
 </html>
