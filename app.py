@@ -4,16 +4,26 @@ from flask import Flask, render_template, jsonify
 
 app = Flask(__name__)
 
+# =====================================
+# KONFIGURASI PR SOCIAL API
+# =====================================
+
 API_BASE = os.getenv(
     "PR_SOCIAL_API_BASE",
     "https://api.pr.social/api/v1"
 ).rstrip("/")
 
 API_TOKEN = os.getenv("PR_SOCIAL_API_TOKEN", "").strip()
+
 TIMEOUT = 20
 
 
+# =====================================
+# FUNGSI KONEKSI API
+# =====================================
+
 def api_get(path, needs_token=True):
+
     if needs_token and not API_TOKEN:
         return None, "API token belum dipasang di Environment."
 
@@ -25,7 +35,9 @@ def api_get(path, needs_token=True):
             params=params,
             timeout=TIMEOUT
         )
+
         response.raise_for_status()
+
         data = response.json()
 
         if isinstance(data, dict) and data.get("error"):
@@ -35,13 +47,17 @@ def api_get(path, needs_token=True):
 
     except requests.RequestException as exc:
         return None, f"Gagal menghubungi PR.SOCIAL: {exc}"
-    except ValueError:
-        return None, "Respons API bukan JSON yang valid."
 
+    except ValueError:
+        return None, "Respons API bukan JSON valid."
+
+
+# =====================================
+# FUNGSI HARGA LAYANAN
+# =====================================
 
 def get_price(item):
-    # Public API v1 menggunakan reward,
-    # yaitu imbalan USD per aktivitas.
+
     price_keys = [
         "reward",
         "price",
@@ -59,6 +75,7 @@ def get_price(item):
 
     for key in price_keys:
         value = item.get(key)
+
         if value is not None and value != "":
             return value, key
 
@@ -67,23 +84,37 @@ def get_price(item):
     if isinstance(pricing, dict):
         for key in price_keys:
             value = pricing.get(key)
+
             if value is not None and value != "":
                 return value, "pricing." + key
 
     return None, None
 
 
+# =====================================
+# HALAMAN DASHBOARD
+# =====================================
+
 @app.get("/")
 def index():
+
     return render_template(
         "index.html",
         token_configured=bool(API_TOKEN)
     )
 
 
+# =====================================
+# STATUS API
+# =====================================
+
 @app.get("/api/status")
 def status():
-    data, error = api_get("health", needs_token=False)
+
+    data, error = api_get(
+        "health",
+        needs_token=False
+    )
 
     return jsonify({
         "connected": error is None,
@@ -92,8 +123,13 @@ def status():
     })
 
 
+# =====================================
+# DAFTAR LAYANAN
+# =====================================
+
 @app.get("/api/services")
 def services():
+
     data, error = api_get("services")
 
     if error:
@@ -101,18 +137,21 @@ def services():
             "ok": False,
             "error": error,
             "services": []
-        }), 200
+        })
 
     if isinstance(data, list):
         items = data
+
     elif isinstance(data, dict):
         items = data.get("services", [])
+
     else:
         items = []
 
     clean = []
 
     for item in items:
+
         if not isinstance(item, dict):
             continue
 
@@ -130,8 +169,7 @@ def services():
             "slots": item.get("slots"),
             "delay": item.get("delay"),
             "price": price,
-            "price_source": price_source,
-            "available_fields": list(item.keys())
+            "price_source": price_source
         })
 
     return jsonify({
@@ -140,23 +178,45 @@ def services():
         "count": len(clean)
     })
 
+
+# =====================================
+# MONITORING AKUN INSTAGRAM
+# =====================================
+
 @app.get("/api/accounts")
 def account_status():
+
     data, error = api_get("accounts")
 
     if error:
         return jsonify({
             "ok": False,
-            "error": error
-        }), 200
+            "error": error,
+            "accounts": [],
+            "total": 0
+        })
 
-    if not isinstance(data, dict):
+    # Mendukung beberapa bentuk respons API
+    if isinstance(data, list):
+        accounts = data
+        total = len(accounts)
+
+    elif isinstance(data, dict):
+
+        accounts = data.get("accounts", [])
+
+        if not isinstance(accounts, list):
+            accounts = []
+
+        total = data.get("total", len(accounts))
+
+    else:
         return jsonify({
             "ok": False,
-            "error": "Format respons akun tidak dikenali."
-        }), 200
-
-    accounts = data.get("accounts", [])
+            "error": "Format respons akun tidak dikenali.",
+            "accounts": [],
+            "total": 0
+        })
 
     counts = {
         "active": 0,
@@ -167,31 +227,60 @@ def account_status():
         "unlinked": 0
     }
 
+    clean_accounts = []
+
     for account in accounts:
+
         if not isinstance(account, dict):
             continue
 
-        status = account.get("status")
-        check = account.get("check_status")
+        account_status = str(
+            account.get("status", "")
+        ).lower()
 
-        if status in counts:
-            counts[status] += 1
+        check_status = str(
+            account.get("check_status", "")
+        ).lower()
 
-        if check in counts:
-            counts[check] += 1
+        if account_status in counts:
+            counts[account_status] += 1
+
+        if check_status in counts:
+            counts[check_status] += 1
+
+        clean_accounts.append(account)
 
     return jsonify({
         "ok": True,
-        "total": data.get("total", len(accounts)),
-        "counts": counts
+        "total": total,
+        "counts": counts,
+        "accounts": clean_accounts,
+        "account_fields": (
+            list(clean_accounts[0].keys())
+            if clean_accounts else []
+        )
     })
+
+
+# =====================================
+# HEALTH CHECK RAILWAY
+# =====================================
 
 @app.get("/healthz")
 def healthz():
-    return jsonify({"ok": True})
 
+    return jsonify({
+        "ok": True,
+        "service": "PR SOCIAL COMPANION"
+    })
+
+
+# =====================================
+# MENJALANKAN SERVER
+# =====================================
 
 if __name__ == "__main__":
+
     app.run(
         host="0.0.0.0",
         port=int(os.getenv("PORT", 5000))
