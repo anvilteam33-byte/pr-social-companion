@@ -103,6 +103,41 @@
       </div>
     </section>
 
+<section class="panel">
+  <div class="panel-head">
+    <div>
+      <p class="eyebrow">INSTAGRAM MONITORING</p>
+      <h2>Monitoring Akun</h2>
+    </div>
+    <button class="btn primary" onclick="loadAccounts()">
+      Periksa akun
+    </button>
+  </div>
+
+  <div id="account-summary" class="muted">
+    Memuat data akun...
+  </div>
+
+  <div class="account-grid">
+    <div class="account-card">
+      <span>Total akun</span>
+      <b id="account-total">—</b>
+    </div>
+    <div class="account-card">
+      <span>Aktif</span>
+      <b id="account-active">—</b>
+    </div>
+    <div class="account-card">
+      <span>Gagal</span>
+      <b id="account-failed">—</b>
+    </div>
+    <div class="account-card">
+      <span>Belum terhubung</span>
+      <b id="account-unlinked">—</b>
+    </div>
+  </div>
+</section>
+    
     <section class="grid lower">
       <article class="panel">
         <p class="eyebrow">ANALYTICS</p>
